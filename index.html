@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>History of Java Programming Timeline</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::after, *::before { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width:100%; height:100%; overflow:hidden; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#c9a96e; color:#333; }
+    .ht-wrap { width:100vw; height:100vh; display:flex; flex-direction:column; position:relative; }
+    .ht-title { text-align:center; color:#fff8e7; background:#a07840; padding:16px 20px; font-size:clamp(13px,2.5vw,18px); font-weight:700; letter-spacing:2px; text-transform:uppercase; flex-shrink:0; }
+    .ht-outer { flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:28px 0; overflow:hidden; }
+
+    .corner-img { position:absolute; bottom:0; width:clamp(100px,12vw,180px); pointer-events:none; }
+    .corner-img.left  { left:0; }
+    .corner-img.right { right:0; }
+
+    .ht-track-container { width:100%; max-width:780px; padding:0 52px; box-sizing:border-box; position:relative; }
+    .ht-track { position:relative; height:90px; }
+    .ht-line { position:absolute; top:44px; left:0; right:0; height:2px; background:#e0cdb0; }
+    .ht-fill { position:absolute; top:0; left:0; height:100%; background:#fff8e7; transform:scaleX(0); transform-origin:left center; transition:transform 0.3s; }
+    .ht-anchors { position:absolute; top:0; left:0; right:0; height:100%; }
+    .ht-anchors a { position:absolute; bottom:0; text-align:center; font-size:clamp(10px,1.5vw,13px); padding-bottom:14px; color:#fff8e7; text-decoration:none; white-space:nowrap; transform:translateX(-50%); }
+    .ht-anchors a::after { content:''; position:absolute; left:50%; transform:translateX(-50%); bottom:-5px; height:12px; width:12px; border-radius:50%; border:2px solid #e0cdb0; background:#c9a96e; transition:background 0.3s,border-color 0.3s; }
+    .ht-anchors a:hover::after, .ht-anchors a.selected::after { background:#fff8e7; border-color:#fff8e7; }
+    .ht-anchors a.older::after { border-color:#fff8e7; }
+    .ht-nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:1.5px solid #e0cdb0; background:#c9a96e; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#fff8e7; font-size:18px; transition:background 0.2s,color 0.2s; z-index:3; }
+    .ht-nav:hover { background:#fff8e7; color:#a07840; }
+    .ht-nav.inactive { opacity:0.3; cursor:not-allowed; pointer-events:none; }
+    .ht-prev { left:4px; }
+    .ht-next { right:4px; }
+
+    .ht-content { width:100%; max-width:680px; position:relative; overflow:hidden; margin-top:8px; }
+    .ht-content li { list-style:none; padding:0 5%; }
+    .ht-content li.hidden { display:none; }
+
+    .ht-icon { width:clamp(44px,7vw,60px); height:clamp(44px,7vw,60px); border-radius:50%; border:2px solid #e0cdb0; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:clamp(16px,3vw,24px); color:#a07840; background:#fff8e7; }
+    .ht-year { font-size:clamp(26px,5vw,44px); font-weight:700; color:#3b2a1a; text-align:center; margin:0 0 6px; }
+    .ht-evtitle { font-size:clamp(13px,2vw,17px); font-weight:700; text-align:center; margin:0 0 10px; color:#a07840; }
+    .ht-desc { font-size:clamp(12px,1.6vw,15px); color:#3b2a1a; line-height:1.75; text-align:center; }
+    .ht-owner { font-size:clamp(11px,1.4vw,14px); color:#5a3e28; text-align:center; margin-top:14px; font-style:italic; }
+
+    .ht-cover-text { font-size:clamp(28px,5vw,52px); font-weight:700; color:#3b2a1a; text-align:center; margin-top:8px; }
+
+    .ht-dots { display:flex; justify-content:center; gap:8px; padding:18px 0 0; }
+    .ht-dot { width:8px; height:8px; border-radius:50%; background:#e0cdb0; border:none; cursor:pointer; transition:background 0.3s,transform 0.2s; padding:0; }
+    .ht-dot.active { background:#3b2a1a; transform:scale(1.3); }
+  </style>
+</head>
+<body>
+
+<div class="ht-wrap">
+  <div class="ht-title">History of Java Programming</div>
+  <div class="ht-outer">
+
+    <img class="corner-img left"
+         src="https://external-content.duckduckgo.com/iu/?u=https%3A%2F%2Fwww.pngrepo.com%2Fpng%2F372881%2F512%2Fjava.png&f=1&ipt=44938b7fb0546e38395a16234f32640b23d09b721f1427039cc72dcee508e099"
+         alt="Java logo">
+    <img class="corner-img right"
+         src="https://ugokawaii.com/wp-content/uploads/2022/10/hot-coffee.gif"
+         alt="Hot coffee">
+
+    <div class="ht-track-container">
+      <button class="ht-nav ht-prev inactive" id="htPrev">&#8249;</button>
+      <button class="ht-nav ht-next" id="htNext">&#8250;</button>
+      <div class="ht-track">
+        <div class="ht-line"><span class="ht-fill" id="htFill"></span></div>
+        <div class="ht-anchors" id="htAnchors"></div>
+      </div>
+    </div>
+
+    <ol class="ht-content" id="htContent"></ol>
+    <div class="ht-dots" id="htDots"></div>
+
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+<script>
+const slides = [
+  { type:'cover', label:'',     content:'Group 7' },
+  { type:'event', label:'1991', icon:'fa-mug-hot',         title:'The Beginning',    owner:'Sun Microsystems',                       desc:'James Gosling and his team at Sun Microsystems start the "Green Project" to develop a new programming language designed for embedded systems and consumer electronics.' },
+  { type:'event', label:'1995', icon:'fa-magnifying-glass', title:'Java is Born',     owner:'Sun Microsystems',                       desc:'Java is officially released by Sun Microsystems. The iconic slogan "Write Once, Run Anywhere" is introduced, capturing the platform independence vision of the language.' },
+  { type:'event', label:'1996', icon:'fa-earth-americas',   title:'Java 1.0',         owner:'Sun Microsystems',                       desc:'The first official version, Java 1.0, is released with core features and standard libraries, enabling developers to build applets and applications.' },
+  { type:'event', label:'1997', icon:'fa-mug-saucer',       title:'Java 1.1',         owner:'Sun Microsystems',                       desc:'Java 1.1 is released, improving performance and adding inner classes, JDBC support for database connectivity, and JavaBeans component architecture.' },
+  { type:'event', label:'1998', icon:'fa-shield-halved',    title:'Java 1.2',         owner:'Sun Microsystems',                       desc:'Major update with new features like Swing GUI, Collections Framework, and better security.' },
+  { type:'event', label:'2004', icon:'fa-code',             title:'Java 5',           owner:'Sun Microsystems',                       desc:'Introduced generics, enhanced for-loops, and annotations making a big step forward.' },
+  { type:'event', label:'2010', icon:'fa-cloud',            title:'Java 7',           owner:'Oracle Corporation',                     desc:'Improved performance and productivity with new features and simplified syntax.' },
+  { type:'event', label:'2017', icon:'fa-rocket',           title:'Java 9 and Beyond',owner:'Oracle Corporation (Current Owner of Java)', desc:'Java 9 introduces the module system and continues to evolve with new features in later versions.' },
+  { type:'cover', label:'',     content:'Thank you !!' }
+];
+
+const eventSlides = slides.filter(s => s.type === 'event');
+const n = eventSlides.length;
+
+const anchorsEl = document.getElementById('htAnchors');
+const fillEl    = document.getElementById('htFill');
+const contentEl = document.getElementById('htContent');
+const dotsEl    = document.getElementById('htDots');
+const prevBtn   = document.getElementById('htPrev');
+const nextBtn   = document.getElementById('htNext');
+let current     = 0;
+
+let eventIdx = 0;
+eventSlides.forEach((ev, i) => {
+  const a = document.createElement('a');
+  a.href = '#';
+  a.textContent = ev.label;
+  a.dataset.slideIdx = slides.indexOf(ev);
+  a.style.left = (i / (n - 1) * 100) + '%';
+  anchorsEl.appendChild(a);
+  ev._anchor = a;
+});
+
+const panels = slides.map((s, i) => {
+  const li = document.createElement('li');
+  if (s.type === 'cover') {
+    li.innerHTML = `<div class="ht-cover-text">${s.content}</div>`;
+  } else {
+    li.innerHTML = `
+      <div class="ht-icon"><i class="fa-solid ${s.icon}"></i></div>
+      <div class="ht-year">${s.label}</div>
+      <div class="ht-evtitle">${s.title}</div>
+      <div class="ht-desc">${s.desc}</div>
+      <div class="ht-owner">${s.owner}</div>`;
+  }
+  if (i !== 0) li.classList.add('hidden');
+  contentEl.appendChild(li);
+  return li;
+});
+
+const dots = slides.map((_, i) => {
+  const btn = document.createElement('button');
+  btn.className = 'ht-dot' + (i === 0 ? ' active' : '');
+  btn.addEventListener('click', () => goTo(i));
+  dotsEl.appendChild(btn);
+  return btn;
+});
+
+function updateFill(idx) {
+  const s = slides[idx];
+  const ei = eventSlides.indexOf(s);
+  if (ei >= 0) {
+    fillEl.style.transform = 'scaleX(' + (ei / (n - 1)) + ')';
+  }
+  if (s.type === 'cover' && idx === 0) fillEl.style.transform = 'scaleX(0)';
+  if (s.type === 'cover' && idx === slides.length - 1) fillEl.style.transform = 'scaleX(1)';
+}
+
+function updateAnchors(idx) {
+  const s = slides[idx];
+  eventSlides.forEach((ev, ei) => {
+    const slidePos = slides.indexOf(ev);
+    ev._anchor.classList.toggle('selected', slidePos === idx);
+    ev._anchor.classList.toggle('older', slidePos < idx);
+  });
+}
+
+function goTo(idx) {
+  if (idx === current) return;
+  panels[current].classList.add('hidden');
+  dots[current].classList.remove('active');
+  current = idx;
+  panels[current].classList.remove('hidden');
+  dots[current].classList.add('active');
+  updateFill(current);
+  updateAnchors(current);
+  prevBtn.classList.toggle('inactive', current === 0);
+  nextBtn.classList.toggle('inactive', current === slides.length - 1);
+}
+
+prevBtn.addEventListener('click', () => { if (current > 0) goTo(current - 1); });
+nextBtn.addEventListener('click', () => { if (current < slides.length - 1) goTo(current + 1); });
+
+document.addEventListener('keyup', e => {
+  if (e.key === 'ArrowRight' && current < slides.length - 1) goTo(current + 1);
+  if (e.key === 'ArrowLeft'  && current > 0)                 goTo(current - 1);
+});
+
+let touchStartX = 0;
+contentEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+contentEl.addEventListener('touchend',   e => {
+  const diff = touchStartX - e.changedTouches[0].clientX;
+  if (diff >  40 && current < slides.length - 1) goTo(current + 1);
+  if (diff < -40 && current > 0)                 goTo(current - 1);
+}, { passive: true });
+
+// init
+updateFill(0);
+updateAnchors(0);
+nextBtn.classList.remove('inactive');
+</script>
+
+</body>
+</html>
