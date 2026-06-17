@@ -79,16 +79,17 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 <script>
 const slides = [
-  { type:'cover', label:'',     content:'Group 7' },
-  { type:'event', label:'1991', icon:'fa-mug-hot',         title:'The Beginning',    owner:'Sun Microsystems',                       desc:'James Gosling and his team at Sun Microsystems start the "Green Project" to develop a new programming language designed for embedded systems and consumer electronics.' },
-  { type:'event', label:'1995', icon:'fa-magnifying-glass', title:'Java is Born',     owner:'Sun Microsystems',                       desc:'Java is officially released by Sun Microsystems. The iconic slogan "Write Once, Run Anywhere" is introduced, capturing the platform independence vision of the language.' },
-  { type:'event', label:'1996', icon:'fa-earth-americas',   title:'Java 1.0',         owner:'Sun Microsystems',                       desc:'The first official version, Java 1.0, is released with core features and standard libraries, enabling developers to build applets and applications.' },
-  { type:'event', label:'1997', icon:'fa-mug-saucer',       title:'Java 1.1',         owner:'Sun Microsystems',                       desc:'Java 1.1 is released, improving performance and adding inner classes, JDBC support for database connectivity, and JavaBeans component architecture.' },
-  { type:'event', label:'1998', icon:'fa-shield-halved',    title:'Java 1.2',         owner:'Sun Microsystems',                       desc:'Major update with new features like Swing GUI, Collections Framework, and better security.' },
-  { type:'event', label:'2004', icon:'fa-code',             title:'Java 5',           owner:'Sun Microsystems',                       desc:'Introduced generics, enhanced for-loops, and annotations making a big step forward.' },
-  { type:'event', label:'2010', icon:'fa-cloud',            title:'Java 7',           owner:'Oracle Corporation',                     desc:'Improved performance and productivity with new features and simplified syntax.' },
-  { type:'event', label:'2017', icon:'fa-rocket',           title:'Java 9 and Beyond',owner:'Oracle Corporation (Current Owner of Java)', desc:'Java 9 introduces the module system and continues to evolve with new features in later versions.' },
-  { type:'cover', label:'',     content:'Thank you !!' }
+  { type:'cover', label:'',         content:'Group 7' },
+  { type:'event', label:'1991',     icon:'fa-mug-hot',         title:'The Beginning',       owner:'Sun Microsystems',                          desc:'James Gosling and his team at Sun Microsystems start the "Green Project" to develop a new programming language designed for embedded systems and consumer electronics.' },
+  { type:'event', label:'1995',     icon:'fa-magnifying-glass', title:'Java is Born',        owner:'Sun Microsystems',                          desc:'Java is officially released by Sun Microsystems. The iconic slogan "Write Once, Run Anywhere" is introduced, capturing the platform independence vision of the language.' },
+  { type:'event', label:'1996',     icon:'fa-earth-americas',   title:'Java 1.0',            owner:'Sun Microsystems',                          desc:'The first official version, Java 1.0, is released with core features and standard libraries, enabling developers to build applets and applications.' },
+  { type:'event', label:'1997',     icon:'fa-mug-saucer',       title:'Java 1.1',            owner:'Sun Microsystems',                          desc:'Java 1.1 is released, improving performance and adding inner classes, JDBC support for database connectivity, and JavaBeans component architecture.' },
+  { type:'event', label:'1998',     icon:'fa-shield-halved',    title:'Java 1.2',            owner:'Sun Microsystems',                          desc:'Major update with new features like Swing GUI, Collections Framework, and better security.' },
+  { type:'event', label:'2004',     icon:'fa-code',             title:'Java 5',              owner:'Sun Microsystems',                          desc:'Introduced generics, enhanced for-loops, and annotations making a big step forward.' },
+  { type:'event', label:'2010',     icon:'fa-cloud',            title:'Java 7',              owner:'Oracle Corporation',                        desc:'Improved performance and productivity with new features and simplified syntax.' },
+  { type:'event', label:'2017',     icon:'fa-rocket',           title:'Java 9 and Beyond',   owner:'Oracle Corporation (Current Owner of Java)', desc:'Java 9 introduces the module system and continues to evolve with new features in later versions.' },
+  { type:'event', label:'Present',  icon:'fa-star',             title:'The Modern Era',      owner:'Oracle Corporation (Current Owner of Java)', desc:'Java remains one of the world\'s most popular programming languages, continually adapting with modern features to power everything from cloud applications to enterprise software.' },
+  { type:'cover', label:'',         content:'Thank you !!' }
 ];
 
 const eventSlides = slides.filter(s => s.type === 'event');
@@ -102,7 +103,6 @@ const prevBtn   = document.getElementById('htPrev');
 const nextBtn   = document.getElementById('htNext');
 let current     = 0;
 
-let eventIdx = 0;
 eventSlides.forEach((ev, i) => {
   const a = document.createElement('a');
   a.href = '#';
@@ -149,8 +149,7 @@ function updateFill(idx) {
 }
 
 function updateAnchors(idx) {
-  const s = slides[idx];
-  eventSlides.forEach((ev, ei) => {
+  eventSlides.forEach((ev) => {
     const slidePos = slides.indexOf(ev);
     ev._anchor.classList.toggle('selected', slidePos === idx);
     ev._anchor.classList.toggle('older', slidePos < idx);
@@ -186,7 +185,6 @@ contentEl.addEventListener('touchend',   e => {
   if (diff < -40 && current > 0)                 goTo(current - 1);
 }, { passive: true });
 
-// init
 updateFill(0);
 updateAnchors(0);
 nextBtn.classList.remove('inactive');
