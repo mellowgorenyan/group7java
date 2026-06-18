@@ -16,13 +16,7 @@
     .corner-img.left  { left:0; }
     .corner-img.right { right:0; }
 
-  
-    #dvd-logo {
-      position: fixed;
-      width: 70px;
-      pointer-events: none;
-      z-index: 999;
-    }
+    #dvd-logo { position:fixed; width:70px; pointer-events:none; z-index:999; }
 
     .ht-track-container { width:100%; max-width:780px; padding:0 52px; box-sizing:border-box; position:relative; }
     .ht-track { position:relative; height:90px; }
@@ -30,9 +24,24 @@
     .ht-fill { position:absolute; top:0; left:0; height:100%; background:#fff8e7; transform:scaleX(0); transform-origin:left center; transition:transform 0.3s; }
     .ht-anchors { position:absolute; top:0; left:0; right:0; height:100%; }
     .ht-anchors a { position:absolute; bottom:0; text-align:center; font-size:clamp(10px,1.5vw,13px); padding-bottom:14px; color:#fff8e7; text-decoration:none; white-space:nowrap; transform:translateX(-50%); }
-    .ht-anchors a::after { content:''; position:absolute; left:50%; transform:translateX(-50%); bottom:-5px; height:12px; width:12px; border-radius:50%; border:2px solid #e0cdb0; background:#c9a96e; transition:background 0.3s,border-color 0.3s; }
-    .ht-anchors a:hover::after, .ht-anchors a.selected::after { background:#fff8e7; border-color:#fff8e7; }
-    .ht-anchors a.older::after { border-color:#fff8e7; }
+
+    /* ── Diamond markers ── */
+    .ht-anchors a::after {
+      content:'';
+      position:absolute;
+      left:50%;
+      bottom:-5px;
+      width:10px;
+      height:10px;
+      background:#c9a96e;
+      border:2px solid #e0cdb0;
+      transform:translateX(-50%) rotate(45deg);
+      transition:background 0.3s, border-color 0.3s;
+    }
+    .ht-anchors a:hover::after,
+    .ht-anchors a.selected::after { background:#fff8e7; border-color:#fff8e7; }
+    .ht-anchors a.older::after    { border-color:#fff8e7; }
+
     .ht-nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:1.5px solid #e0cdb0; background:#c9a96e; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#fff8e7; font-size:18px; transition:background 0.2s,color 0.2s; z-index:3; }
     .ht-nav:hover { background:#fff8e7; color:#a07840; }
     .ht-nav.inactive { opacity:0.3; cursor:not-allowed; pointer-events:none; }
@@ -93,32 +102,26 @@
 // ── DVD screensaver ──────────────────────────────────────────
 (function() {
   const logo = document.getElementById('dvd-logo');
-  const SIZE = 80;
+  const SIZE = 70;
   let x, y, dx, dy;
-
   function reset() {
     x  = Math.random() * (window.innerWidth  - SIZE);
     y  = Math.random() * (window.innerHeight - SIZE);
     dx = (Math.random() > 0.5 ? 1 : -1) * 1.8;
     dy = (Math.random() > 0.5 ? 1 : -1) * 1.8;
   }
-
   reset();
-
   function step() {
-    x += dx;
-    y += dy;
-    const maxX = window.innerWidth  - SIZE;
-    const maxY = window.innerHeight - SIZE;
-    if (x <= 0)    { x = 0;    dx = Math.abs(dx); }
+    x += dx; y += dy;
+    const maxX = window.innerWidth - SIZE, maxY = window.innerHeight - SIZE;
+    if (x <= 0)    { x = 0;    dx =  Math.abs(dx); }
     if (x >= maxX) { x = maxX; dx = -Math.abs(dx); }
-    if (y <= 0)    { y = 0;    dy = Math.abs(dy); }
+    if (y <= 0)    { y = 0;    dy =  Math.abs(dy); }
     if (y >= maxY) { y = maxY; dy = -Math.abs(dy); }
     logo.style.left = x + 'px';
     logo.style.top  = y + 'px';
     requestAnimationFrame(step);
   }
-
   step();
   window.addEventListener('resize', reset);
 })();
@@ -140,7 +143,6 @@ const slides = [
 
 const eventSlides = slides.filter(s => s.type === 'event');
 const n = eventSlides.length;
-
 const anchorsEl = document.getElementById('htAnchors');
 const fillEl    = document.getElementById('htFill');
 const contentEl = document.getElementById('htContent');
@@ -151,8 +153,7 @@ let current     = 0;
 
 eventSlides.forEach((ev, i) => {
   const a = document.createElement('a');
-  a.href = '#';
-  a.textContent = ev.label;
+  a.href = '#'; a.textContent = ev.label;
   a.dataset.slideIdx = slides.indexOf(ev);
   a.style.left = (i / (n - 1) * 100) + '%';
   anchorsEl.appendChild(a);
@@ -207,8 +208,7 @@ function goTo(idx) {
   current = idx;
   panels[current].classList.remove('hidden');
   dots[current].classList.add('active');
-  updateFill(current);
-  updateAnchors(current);
+  updateFill(current); updateAnchors(current);
   prevBtn.classList.toggle('inactive', current === 0);
   nextBtn.classList.toggle('inactive', current === slides.length - 1);
 }
@@ -229,8 +229,7 @@ contentEl.addEventListener('touchend', e => {
   if (diff < -40 && current > 0)                 goTo(current - 1);
 }, { passive: true });
 
-updateFill(0);
-updateAnchors(0);
+updateFill(0); updateAnchors(0);
 nextBtn.classList.remove('inactive');
 </script>
 
