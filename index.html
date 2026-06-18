@@ -20,30 +20,25 @@
 
     .ht-track-container { width:100%; max-width:780px; padding:0 52px; box-sizing:border-box; position:relative; }
     .ht-track { position:relative; height:90px; }
-    .ht-line { position:absolute; top:44px; left:0; right:0; height:2px; background:#e0cdb0; }
-    .ht-fill { position:absolute; top:0; left:0; height:100%; background:#fff8e7; transform:scaleX(0); transform-origin:left center; transition:transform 0.3s; }
+    .ht-line { position:absolute; top:44px; left:0; right:0; height:2px; background:#111; }
+    .ht-fill { position:absolute; top:0; left:0; height:100%; background:#111; transform:scaleX(0); transform-origin:left center; transition:transform 0.3s; }
     .ht-anchors { position:absolute; top:0; left:0; right:0; height:100%; }
-    .ht-anchors a { position:absolute; bottom:0; text-align:center; font-size:clamp(10px,1.5vw,13px); padding-bottom:14px; color:#fff8e7; text-decoration:none; white-space:nowrap; transform:translateX(-50%); }
 
-    /* ── Diamond markers ── */
+    /* dates on the timeline — now black */
+    .ht-anchors a { position:absolute; bottom:0; text-align:center; font-size:clamp(10px,1.5vw,13px); padding-bottom:14px; color:#111; text-decoration:none; white-space:nowrap; transform:translateX(-50%); }
     .ht-anchors a::after {
-      content:'';
-      position:absolute;
-      left:50%;
-      bottom:-5px;
-      width:10px;
-      height:10px;
-      background:#c9a96e;
-      border:2px solid #e0cdb0;
+      content:''; position:absolute; left:50%; bottom:-5px;
+      width:10px; height:10px; background:#c9a96e;
+      border:2px solid #111;
       transform:translateX(-50%) rotate(45deg);
       transition:background 0.3s, border-color 0.3s;
     }
     .ht-anchors a:hover::after,
-    .ht-anchors a.selected::after { background:#fff8e7; border-color:#fff8e7; }
-    .ht-anchors a.older::after    { border-color:#fff8e7; }
+    .ht-anchors a.selected::after { background:#111; border-color:#111; }
+    .ht-anchors a.older::after    { background:#111; border-color:#111; }
 
-    .ht-nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:1.5px solid #e0cdb0; background:#c9a96e; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#fff8e7; font-size:18px; transition:background 0.2s,color 0.2s; z-index:3; }
-    .ht-nav:hover { background:#fff8e7; color:#a07840; }
+    .ht-nav { position:absolute; top:50%; transform:translateY(-50%); width:36px; height:36px; border-radius:50%; border:1.5px solid #111; background:#c9a96e; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#111; font-size:18px; transition:background 0.2s,color 0.2s; z-index:3; }
+    .ht-nav:hover { background:#111; color:#fff8e7; }
     .ht-nav.inactive { opacity:0.3; cursor:not-allowed; pointer-events:none; }
     .ht-prev { left:4px; }
     .ht-next { right:4px; }
@@ -53,16 +48,16 @@
     .ht-content li.hidden { display:none; }
 
     .ht-icon { width:clamp(44px,7vw,60px); height:clamp(44px,7vw,60px); border-radius:50%; border:2px solid #e0cdb0; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:clamp(16px,3vw,24px); color:#a07840; background:#fff8e7; }
-    .ht-year { font-size:clamp(26px,5vw,44px); font-weight:700; color:#3b2a1a; text-align:center; margin:0 0 6px; }
-    .ht-evtitle { font-size:clamp(13px,2vw,17px); font-weight:700; text-align:center; margin:0 0 10px; color:#a07840; }
-    .ht-desc { font-size:clamp(12px,1.6vw,15px); color:#3b2a1a; line-height:1.75; text-align:center; }
-    .ht-owner { font-size:clamp(11px,1.4vw,14px); color:#5a3e28; text-align:center; margin-top:14px; font-style:italic; }
 
-    .ht-cover-text { font-size:clamp(28px,5vw,52px); font-weight:700; color:#3b2a1a; text-align:center; margin-top:8px; }
+    .ht-year    { font-size:clamp(26px,5vw,44px); font-weight:700; color:#111; text-align:center; margin:0 0 6px; }
+    .ht-evtitle { font-size:clamp(13px,2vw,17px); font-weight:700; text-align:center; margin:0 0 10px; color:#111; }
+    .ht-desc    { font-size:clamp(12px,1.6vw,15px); color:#111; line-height:1.75; text-align:center; }
+    .ht-owner   { font-size:clamp(11px,1.4vw,14px); color:#111; text-align:center; margin-top:14px; font-style:italic; }
+    .ht-cover-text { font-size:clamp(28px,5vw,52px); font-weight:700; color:#111; text-align:center; margin-top:8px; }
 
     .ht-dots { display:flex; justify-content:center; gap:8px; padding:18px 0 0; }
     .ht-dot { width:8px; height:8px; border-radius:50%; background:#e0cdb0; border:none; cursor:pointer; transition:background 0.3s,transform 0.2s; padding:0; }
-    .ht-dot.active { background:#3b2a1a; transform:scale(1.3); }
+    .ht-dot.active { background:#111; transform:scale(1.3); }
   </style>
 </head>
 <body>
@@ -99,7 +94,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 <script>
-// ── DVD screensaver ──────────────────────────────────────────
 (function() {
   const logo = document.getElementById('dvd-logo');
   const SIZE = 70;
@@ -126,7 +120,6 @@
   window.addEventListener('resize', reset);
 })();
 
-// ── Timeline ─────────────────────────────────────────────────
 const slides = [
   { type:'cover', label:'',         content:'Group 7' },
   { type:'event', label:'1991',     icon:'fa-mug-hot',          title:'The Beginning',      owner:'Sun Microsystems',                           desc:'James Gosling and his team at Sun Microsystems start the "Green Project" to develop a new programming language designed for embedded systems and consumer electronics.' },
