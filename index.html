@@ -16,15 +16,13 @@
     .corner-img.left  { left:0; }
     .corner-img.right { right:0; }
 
-    #dvd-logo { position:fixed; width:70px; pointer-events:none; z-index:999; }
+    #dvd-logo { position:fixed; bottom:0; left:0; width:70px; pointer-events:none; z-index:999; }
 
     .ht-track-container { width:100%; max-width:780px; padding:0 52px; box-sizing:border-box; position:relative; }
     .ht-track { position:relative; height:90px; }
     .ht-line { position:absolute; top:44px; left:0; right:0; height:2px; background:#111; }
     .ht-fill { position:absolute; top:0; left:0; height:100%; background:#111; transform:scaleX(0); transform-origin:left center; transition:transform 0.3s; }
     .ht-anchors { position:absolute; top:0; left:0; right:0; height:100%; }
-
-    /* dates on the timeline — now black */
     .ht-anchors a { position:absolute; bottom:0; text-align:center; font-size:clamp(10px,1.5vw,13px); padding-bottom:14px; color:#111; text-decoration:none; white-space:nowrap; transform:translateX(-50%); }
     .ht-anchors a::after {
       content:''; position:absolute; left:50%; bottom:-5px;
@@ -48,7 +46,6 @@
     .ht-content li.hidden { display:none; }
 
     .ht-icon { width:clamp(44px,7vw,60px); height:clamp(44px,7vw,60px); border-radius:50%; border:2px solid #e0cdb0; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; font-size:clamp(16px,3vw,24px); color:#a07840; background:#fff8e7; }
-
     .ht-year    { font-size:clamp(26px,5vw,44px); font-weight:700; color:#111; text-align:center; margin:0 0 6px; }
     .ht-evtitle { font-size:clamp(13px,2vw,17px); font-weight:700; text-align:center; margin:0 0 10px; color:#111; }
     .ht-desc    { font-size:clamp(12px,1.6vw,15px); color:#111; line-height:1.75; text-align:center; }
@@ -97,27 +94,22 @@
 (function() {
   const logo = document.getElementById('dvd-logo');
   const SIZE = 70;
-  let x, y, dx, dy;
-  function reset() {
-    x  = Math.random() * (window.innerWidth  - SIZE);
-    y  = Math.random() * (window.innerHeight - SIZE);
-    dx = (Math.random() > 0.5 ? 1 : -1) * 1.8;
-    dy = (Math.random() > 0.5 ? 1 : -1) * 1.8;
-  }
-  reset();
+  let x = 0;
+  let dx = 2;
+
   function step() {
-    x += dx; y += dy;
-    const maxX = window.innerWidth - SIZE, maxY = window.innerHeight - SIZE;
+    x += dx;
+    const maxX = window.innerWidth - SIZE;
     if (x <= 0)    { x = 0;    dx =  Math.abs(dx); }
     if (x >= maxX) { x = maxX; dx = -Math.abs(dx); }
-    if (y <= 0)    { y = 0;    dy =  Math.abs(dy); }
-    if (y >= maxY) { y = maxY; dy = -Math.abs(dy); }
     logo.style.left = x + 'px';
-    logo.style.top  = y + 'px';
     requestAnimationFrame(step);
   }
+
   step();
-  window.addEventListener('resize', reset);
+  window.addEventListener('resize', () => {
+    if (x > window.innerWidth - SIZE) x = window.innerWidth - SIZE;
+  });
 })();
 
 const slides = [
