@@ -16,6 +16,14 @@
     .corner-img.left  { left:0; }
     .corner-img.right { right:0; }
 
+  
+    #dvd-logo {
+      position: fixed;
+      width: 70px;
+      pointer-events: none;
+      z-index: 999;
+    }
+
     .ht-track-container { width:100%; max-width:780px; padding:0 52px; box-sizing:border-box; position:relative; }
     .ht-track { position:relative; height:90px; }
     .ht-line { position:absolute; top:44px; left:0; right:0; height:2px; background:#e0cdb0; }
@@ -50,6 +58,10 @@
 </head>
 <body>
 
+<img id="dvd-logo"
+     src="https://external-content.duckduckgo.com/iu/?u=http%3A%2F%2Fwww.pngall.com%2Fwp-content%2Fuploads%2F5%2FLinux-Logo-PNG-Photo.png&f=1&ipt=ca9a946cbe896b5367f92dc6519bd12dd20c22c73aacaf79e6c071b888679b9a"
+     alt="Linux logo">
+
 <div class="ht-wrap">
   <div class="ht-title">History of Java Programming</div>
   <div class="ht-outer">
@@ -78,17 +90,51 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
 <script>
+// ── DVD screensaver ──────────────────────────────────────────
+(function() {
+  const logo = document.getElementById('dvd-logo');
+  const SIZE = 80;
+  let x, y, dx, dy;
+
+  function reset() {
+    x  = Math.random() * (window.innerWidth  - SIZE);
+    y  = Math.random() * (window.innerHeight - SIZE);
+    dx = (Math.random() > 0.5 ? 1 : -1) * 1.8;
+    dy = (Math.random() > 0.5 ? 1 : -1) * 1.8;
+  }
+
+  reset();
+
+  function step() {
+    x += dx;
+    y += dy;
+    const maxX = window.innerWidth  - SIZE;
+    const maxY = window.innerHeight - SIZE;
+    if (x <= 0)    { x = 0;    dx = Math.abs(dx); }
+    if (x >= maxX) { x = maxX; dx = -Math.abs(dx); }
+    if (y <= 0)    { y = 0;    dy = Math.abs(dy); }
+    if (y >= maxY) { y = maxY; dy = -Math.abs(dy); }
+    logo.style.left = x + 'px';
+    logo.style.top  = y + 'px';
+    requestAnimationFrame(step);
+  }
+
+  step();
+  window.addEventListener('resize', reset);
+})();
+
+// ── Timeline ─────────────────────────────────────────────────
 const slides = [
   { type:'cover', label:'',         content:'Group 7' },
-  { type:'event', label:'1991',     icon:'fa-mug-hot',         title:'The Beginning',       owner:'Sun Microsystems',                          desc:'James Gosling and his team at Sun Microsystems start the "Green Project" to develop a new programming language designed for embedded systems and consumer electronics.' },
-  { type:'event', label:'1995',     icon:'fa-magnifying-glass', title:'Java is Born',        owner:'Sun Microsystems',                          desc:'Java is officially released by Sun Microsystems. The iconic slogan "Write Once, Run Anywhere" is introduced, capturing the platform independence vision of the language.' },
-  { type:'event', label:'1996',     icon:'fa-earth-americas',   title:'Java 1.0',            owner:'Sun Microsystems',                          desc:'The first official version, Java 1.0, is released with core features and standard libraries, enabling developers to build applets and applications.' },
-  { type:'event', label:'1997',     icon:'fa-mug-saucer',       title:'Java 1.1',            owner:'Sun Microsystems',                          desc:'Java 1.1 is released, improving performance and adding inner classes, JDBC support for database connectivity, and JavaBeans component architecture.' },
-  { type:'event', label:'1998',     icon:'fa-shield-halved',    title:'Java 1.2',            owner:'Sun Microsystems',                          desc:'Major update with new features like Swing GUI, Collections Framework, and better security.' },
-  { type:'event', label:'2004',     icon:'fa-code',             title:'Java 5',              owner:'Sun Microsystems',                          desc:'Introduced generics, enhanced for-loops, and annotations making a big step forward.' },
-  { type:'event', label:'2010',     icon:'fa-cloud',            title:'Java 7',              owner:'Oracle Corporation',                        desc:'Improved performance and productivity with new features and simplified syntax.' },
+  { type:'event', label:'1991',     icon:'fa-mug-hot',          title:'The Beginning',      owner:'Sun Microsystems',                           desc:'James Gosling and his team at Sun Microsystems start the "Green Project" to develop a new programming language designed for embedded systems and consumer electronics.' },
+  { type:'event', label:'1995',     icon:'fa-magnifying-glass', title:'Java is Born',        owner:'Sun Microsystems',                           desc:'Java is officially released by Sun Microsystems. The iconic slogan "Write Once, Run Anywhere" is introduced, capturing the platform independence vision of the language.' },
+  { type:'event', label:'1996',     icon:'fa-earth-americas',   title:'Java 1.0',            owner:'Sun Microsystems',                           desc:'The first official version, Java 1.0, is released with core features and standard libraries, enabling developers to build applets and applications.' },
+  { type:'event', label:'1997',     icon:'fa-mug-saucer',       title:'Java 1.1',            owner:'Sun Microsystems',                           desc:'Java 1.1 is released, improving performance and adding inner classes, JDBC support for database connectivity, and JavaBeans component architecture.' },
+  { type:'event', label:'1998',     icon:'fa-shield-halved',    title:'Java 1.2',            owner:'Sun Microsystems',                           desc:'Major update with new features like Swing GUI, Collections Framework, and better security.' },
+  { type:'event', label:'2004',     icon:'fa-code',             title:'Java 5',              owner:'Sun Microsystems',                           desc:'Introduced generics, enhanced for-loops, and annotations making a big step forward.' },
+  { type:'event', label:'2010',     icon:'fa-cloud',            title:'Java 7',              owner:'Oracle Corporation',                         desc:'Improved performance and productivity with new features and simplified syntax.' },
   { type:'event', label:'2017',     icon:'fa-rocket',           title:'Java 9 and Beyond',   owner:'Oracle Corporation (Current Owner of Java)', desc:'Java 9 introduces the module system and continues to evolve with new features in later versions.' },
-  { type:'event', label:'Present',  icon:'fa-star',             title:'The Modern Era',      owner:'Oracle Corporation (Current Owner of Java)', desc:'Java remains one of the world\'s most popular programming languages, continually adapting with modern features to power everything from cloud applications to enterprise software.' },
+  { type:'event', label:'Present',  icon:'fa-star',             title:'The Modern Era',      owner:'Oracle Corporation (Current Owner of Java)', desc:"Java remains one of the world's most popular programming languages, continually adapting with modern features to power everything from cloud applications to enterprise software." },
   { type:'cover', label:'',         content:'Thank you !!' }
 ];
 
@@ -141,18 +187,16 @@ const dots = slides.map((_, i) => {
 function updateFill(idx) {
   const s = slides[idx];
   const ei = eventSlides.indexOf(s);
-  if (ei >= 0) {
-    fillEl.style.transform = 'scaleX(' + (ei / (n - 1)) + ')';
-  }
+  if (ei >= 0) fillEl.style.transform = 'scaleX(' + (ei / (n - 1)) + ')';
   if (s.type === 'cover' && idx === 0) fillEl.style.transform = 'scaleX(0)';
   if (s.type === 'cover' && idx === slides.length - 1) fillEl.style.transform = 'scaleX(1)';
 }
 
 function updateAnchors(idx) {
-  eventSlides.forEach((ev) => {
-    const slidePos = slides.indexOf(ev);
-    ev._anchor.classList.toggle('selected', slidePos === idx);
-    ev._anchor.classList.toggle('older', slidePos < idx);
+  eventSlides.forEach(ev => {
+    const sp = slides.indexOf(ev);
+    ev._anchor.classList.toggle('selected', sp === idx);
+    ev._anchor.classList.toggle('older', sp < idx);
   });
 }
 
@@ -179,7 +223,7 @@ document.addEventListener('keyup', e => {
 
 let touchStartX = 0;
 contentEl.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
-contentEl.addEventListener('touchend',   e => {
+contentEl.addEventListener('touchend', e => {
   const diff = touchStartX - e.changedTouches[0].clientX;
   if (diff >  40 && current < slides.length - 1) goTo(current + 1);
   if (diff < -40 && current > 0)                 goTo(current - 1);
